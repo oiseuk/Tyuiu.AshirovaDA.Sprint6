@@ -37,7 +37,7 @@
             ClientSize = new Size(800, 450);
             Name = "FormMain";
             Text = "Form1";
-            Load += this.FormMain_Load;
+            //
             ResumeLayout(false);
         }
 
