@@ -8,24 +8,32 @@ namespace Tyuiu.AshirovaDA.Sprint6.Task3.V15.Lib
         public int[,] Calculate(int[,] matrix)
         {
             int rows = matrix.GetLength(0);
-            int cols = matrix.GetLength(1);
 
-            // Сортировка строк по значению в 3-м столбце (индекс 2)
+            // 1. Вытаскиваем весь 3-й столбец (индекс 2) в отдельный массив
+            int[] column = new int[rows];
+            for (int i = 0; i < rows; i++)
+            {
+                column[i] = matrix[i, 2];
+            }
+
+            // 2. Сортируем этот столбец по возрастанию (пузырьком)
             for (int i = 0; i < rows - 1; i++)
             {
                 for (int j = i + 1; j < rows; j++)
                 {
-                    // Если значение в текущей строке больше, чем в следующей — меняем строки местами
-                    if (matrix[i, 2] > matrix[j, 2])
+                    if (column[i] > column[j])
                     {
-                        for (int k = 0; k < cols; k++)
-                        {
-                            int temp = matrix[i, k];
-                            matrix[i, k] = matrix[j, k];
-                            matrix[j, k] = temp;
-                        }
+                        int temp = column[i];
+                        column[i] = column[j];
+                        column[j] = temp;
                     }
                 }
+            }
+
+            // 3. Возвращаем отсортированные значения обратно в матрицу
+            for (int i = 0; i < rows; i++)
+            {
+                matrix[i, 2] = column[i];
             }
 
             return matrix;
