@@ -88,7 +88,7 @@ namespace Tyuiu.AshirovaDA.Sprint6.Task5.V26
                 {
                     DataService ds = new DataService();
 
-                    // ЖЕСТКИЙ ПУТЬ К ФАЙЛУ (как ты просила)
+                    // ЖЕСТКИЙ ПУТЬ К ФАЙЛУ (убедитесь, что он существует)
                     string path = @"C:\Users\Home\Desktop\Уник ТИУ\Tyuiu.AshirovaDA.Sprint6\Tyuiu.AshirovaDA.Sprint6.Task5.V26\bin\Debug\net8.0-windows\InPutDataFileTask5V26.txt";
 
                     if (!File.Exists(path))
@@ -97,8 +97,8 @@ namespace Tyuiu.AshirovaDA.Sprint6.Task5.V26
                         return;
                     }
 
-                    string resultsString = ds.CollectTextFromFile(path);
-                    string[] numbers = resultsString.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    // Получаем массив чисел (так как метод LoadFromDataFile)
+                    double[] results = ds.LoadFromDataFile(path);
 
                     dataGridViewResult.Rows.Clear();
                     dataGridViewResult.Columns.Clear();
@@ -106,11 +106,17 @@ namespace Tyuiu.AshirovaDA.Sprint6.Task5.V26
 
                     chartResult.Series[0].Points.Clear();
 
-                    for (int i = 0; i < numbers.Length; i++)
+                    if (results.Length > 0)
                     {
-                        double value = Convert.ToDouble(numbers[i]);
-                        dataGridViewResult.Rows.Add(value);
-                        chartResult.Series[0].Points.AddXY(i + 1, value);
+                        for (int i = 0; i < results.Length; i++)
+                        {
+                            dataGridViewResult.Rows.Add(results[i]);
+                            chartResult.Series[0].Points.AddXY(i + 1, results[i]);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("В файле нет чисел, кратных 5.", "Результат");
                     }
                 }
                 catch (Exception ex)
